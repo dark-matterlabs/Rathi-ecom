@@ -1,0 +1,587 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-color: #050a09;
+  --bg-darker: #020404;
+  --primary: #0a241b;
+  --primary-light: #123e2e;
+  --text-main: #f0f4f2;
+  --text-muted: #a0b2aa;
+  --gold: #d4af37;
+  --gold-light: #ebd07b;
+  --gold-dark: #aa841f;
+  --glass-bg: rgba(6, 18, 14, 0.65);
+  --glass-border: rgba(212, 175, 55, 0.18);
+  --glass-glow: rgba(212, 175, 55, 0.05);
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-display: 'Cinzel', serif;
+  --font-sans: 'Montserrat', sans-serif;
+  --transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  --shadow-gold: 0 0 20px rgba(212, 175, 55, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--bg-darker);
+}
+
+/* Default custom cursor applied at root for clean inheritance down the DOM */
+html, body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28' fill='none'%3E%3Cpath d='M3.5 3.5 L21.5 9.5 L13.5 13.5 L9.5 21.5 Z' fill='rgba(0,0,0,0.35)'/%3E%3Cpath d='M2 2 L20 8 L12 12 L8 20 Z' fill='%23ebd07b' stroke='%23aa841f' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cline x1='2' y1='2' x2='12' y2='12' stroke='%23ffffff' stroke-width='1' stroke-linecap='round'/%3E%3Cline x1='20' y1='8' x2='12' y2='12' stroke='%23aa841f' stroke-width='0.8'/%3E%3Cline x1='8' y1='20' x2='12' y2='12' stroke='%23aa841f' stroke-width='0.8'/%3E%3C/svg%3E") 2 2, auto;
+}
+
+/* Clickable elements & their children get custom Jhumka hover cursor */
+a, button, [role='button'], select, input[type='submit'], input[type='button'], input[type='checkbox'], input[type='radio'], label, .fan-arrow-btn, .glass-card, .fan-card, .glass-panel, .product-card, img, svg, .gold-divider, hr,
+a *, button *, [role='button'] *, select *, label *, .fan-arrow-btn *, .glass-card *, .fan-card *, .glass-panel *, .product-card * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none'%3E%3Ccircle cx='17' cy='13' r='6' stroke='rgba(0,0,0,0.35)' stroke-width='1.5'/%3E%3Cpath d='M12 20 L17 24 L22 20' stroke='rgba(0,0,0,0.35)' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='12' r='6' stroke='%23ffffff' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='12' r='2.5' fill='%23ebd07b'/%3E%3Cpath d='M11 19 L16 23 L21 19' stroke='%23ebd07b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='11' cy='20.5' r='1.2' fill='%23ebd07b'/%3E%3Ccircle cx='16' cy='24.5' r='1.2' fill='%23ebd07b'/%3E%3Ccircle cx='21' cy='20.5' r='1.2' fill='%23ebd07b'/%3E%3C/svg%3E") 16 12, pointer;
+}
+
+/* Retain standard text cursor inside fields */
+input[type='text'], input[type='email'], input[type='tel'], input[type='password'], textarea,
+input[type='text'] *, input[type='email'] *, input[type='tel'] *, input[type='password'] *, textarea * {
+  cursor: text;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dark);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  background-image: 
+    radial-gradient(circle at calc(8% + var(--scroll-offset, 0) * 0.04px) calc(18% + var(--scroll-offset, 0) * 0.12px), rgba(10, 36, 27, 0.22) 0%, transparent 34%),
+    radial-gradient(circle at calc(90% - var(--scroll-offset, 0) * 0.06px) calc(80% - var(--scroll-offset, 0) * 0.16px), rgba(212, 175, 55, 0.05) 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  background: none;
+  border: none;
+  color: inherit;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), var(--glass-glow);
+}
+
+.glass-panel, .glass-card, .fan-card {
+  --radius: 4;
+  --border-width: 1px;
+  --spotlight-size: 240px;
+  --hue: 45;
+  --saturation: 80;
+  --lightness: 60;
+  --x: -1000;
+  --y: -1000;
+  position: relative;
+}
+
+/* Background spotlight golden gradient on hover */
+.glass-panel::before, .glass-card::before, .fan-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: radial-gradient(
+    var(--spotlight-size) at
+    calc(var(--x, -1000) * 1px)
+    calc(var(--y, -1000) * 1px),
+    hsla(var(--hue), calc(var(--saturation) * 1%), calc(var(--lightness) * 1%), 0.07),
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glass-panel:hover::before, .glass-card:hover::before, .fan-card:hover::before {
+  opacity: 1;
+}
+
+/* Dynamic glowing border tracking mouse pointer */
+.glass-panel::after, .glass-card::after, .fan-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background-image: radial-gradient(
+    var(--spotlight-size) at
+    calc(var(--x, -1000) * 1px)
+    calc(var(--y, -1000) * 1px),
+    hsla(var(--hue), calc(var(--saturation) * 1%), calc(var(--lightness) * 1%), 0.65),
+    transparent 100%
+  );
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 2;
+}
+
+.glass-panel:hover::after, .glass-card:hover::after, .fan-card:hover::after {
+  opacity: 1;
+}
+
+.glass-card {
+  background: rgba(10, 30, 23, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  border-color: transparent;
+  background-color: rgba(12, 45, 34, 0.55);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(212, 175, 55, 0.25);
+}
+
+/* Gold Accents & Borders */
+.gold-text {
+  color: var(--gold);
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: var(--font-display);
+}
+
+.gold-border-btn {
+  border: 1px solid var(--gold-dark);
+  padding: 0.75rem 2rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.gold-border-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 175, 55, 0.25),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.gold-border-btn:hover::before {
+  left: 100%;
+}
+
+.gold-border-btn:hover {
+  border-color: var(--gold-light);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+  text-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+  background: rgba(212, 175, 55, 0.05);
+}
+
+.gold-solid-btn {
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+  color: var(--bg-darker);
+  padding: 0.75rem 2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+
+.gold-solid-btn:hover {
+  background: transparent;
+  color: var(--gold-light);
+  border-color: var(--gold-light);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulseGold {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+@keyframes floatParticle {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+.animate-fade {
+  animation: fadeIn 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #071511 25%, #102e23 50%, #071511 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Decorative Gold Dots Grid with Parallax Shift */
+.bg-mandala-dots {
+  background-image: radial-gradient(var(--gold-dark) 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.07;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background-position-y: calc(var(--scroll-offset, 0) * -0.12px);
+}
+
+/* Typography styles */
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Navigation layout and glass headers */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  transition: var(--transition);
+}
+
+header.scrolled {
+  background: rgba(5, 10, 9, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+/* Grid Layout for catalog */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2.5rem;
+}
+
+/* Floating Gold Particle Container */
+.particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120%; /* Extra height to support smooth parallax shift */
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  /* Translate container vertically opposite to scroll for 3D depth parallax */
+  transform: translateY(calc(var(--scroll-offset, 0) * -0.18px));
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.particle {
+  position: absolute;
+  bottom: -20px;
+  background: radial-gradient(circle, var(--gold-light) 0%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0;
+  animation: floatParticle 15s linear infinite;
+}
+
+/* Scroll Reveal Animations */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-reveal-right {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Scroll delays */
+.reveal-delay-1 {
+  transition-delay: 0.15s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.3s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.45s;
+}
+
+.reveal-delay-4 {
+  transition-delay: 0.6s;
+}
+
+/* Reviews Card Fan Layout */
+.fan-layout {
+  position: relative;
+  height: 480px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 3rem auto;
+  max-width: 80rem;
+  overflow: visible;
+}
+
+.fan-card {
+  position: absolute;
+  width: 290px;
+  height: 390px;
+  background: rgba(8, 25, 19, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55), var(--glass-glow);
+  padding: 2.25rem 2rem;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+  will-change: transform, opacity;
+  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fan-card:hover {
+  border-color: transparent !important;
+  background-color: rgba(12, 45, 34, 0.88);
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.15);
+}
+
+.fan-arrow-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1.5px solid rgba(212, 175, 55, 0.2);
+  background: rgba(6, 18, 14, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--gold);
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  outline: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  z-index: 30;
+}
+
+.fan-arrow-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+  box-shadow: var(--shadow-gold);
+}
+
+.fan-arrow-btn:active {
+  opacity: 0.7;
+}
+
+.testimonial-marquee {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  overflow: hidden;
+  padding: 1rem 0 1.5rem;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 1%, #000 99%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 1%, #000 99%, transparent 100%);
+}
+
+.testimonial-row {
+  width: 100%;
+  overflow: visible;
+}
+
+.testimonial-track {
+  display: flex;
+  width: max-content;
+  gap: 1.5rem;
+  animation: testimonialScroll 42s linear infinite;
+  will-change: transform;
+}
+
+.testimonial-row-reverse .testimonial-track {
+  animation-direction: reverse;
+  animation-duration: 48s;
+}
+
+.testimonial-marquee:hover .testimonial-track,
+.testimonial-row:focus-within .testimonial-track {
+  animation-play-state: paused;
+}
+
+.testimonial-card {
+  position: relative;
+  flex: 0 0 290px;
+  width: 290px;
+  height: 330px;
+  opacity: 1;
+  transform: none;
+  text-align: left;
+  outline: none;
+}
+
+.testimonial-card:hover,
+.testimonial-card:focus-visible {
+  transform: translateY(-8px) scale(1.02);
+}
+
+.testimonial-card:focus-visible {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.22), 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes testimonialScroll {
+  from {
+    transform: translateX(-145px);
+  }
+  to {
+    transform: translateX(calc(-33.333% - 145px));
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonial-marquee {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    gap: 1rem;
+  }
+
+  .testimonial-track {
+    gap: 1rem;
+    animation-duration: 36s;
+  }
+
+  .testimonial-card {
+    flex-basis: 260px;
+    width: 260px;
+    height: 320px;
+  }
+}
+
+.fan-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(212, 175, 55, 0.2);
+  transition: all 0.3s ease;
+}
+
+.fan-dot.active {
+  background-color: var(--gold);
+  transform: scale(1.3);
+  box-shadow: 0 0 5px var(--gold-light);
+}

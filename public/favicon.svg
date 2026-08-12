@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+  <!-- Solid Gold Hoop -->
+  <circle cx="24" cy="18" r="11" stroke="#d4af37" stroke-width="3" />
+  <circle cx="24" cy="18" r="4" fill="#ebd07b" />
+  <!-- Traditional Bell-Shaped Jhumka Dome -->
+  <path d="M12 28 C12 36, 36 36, 36 28 Z" fill="#d4af37" stroke="#aa841f" stroke-width="1.8" />
+  <!-- Hanging Gold Beads/Droplets -->
+  <circle cx="16" cy="38" r="2.5" fill="#ebd07b" />
+  <circle cx="24" cy="41" r="3" fill="#ebd07b" />
+  <circle cx="32" cy="38" r="2.5" fill="#ebd07b" />
+</svg>
